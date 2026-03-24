@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>⚡ ALL IN SYSTEM</title>
+  <!-- PWA: makes it behave like a native app when added to home screen -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ALL IN" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0b0b12" />
+  <style>
+    :root {
+      --bg:      #0b0b12;
+      --bg2:     #111120;
+      --bg3:     #18182a;
+      --bg4:     #1f1f35;
+      --purple:  #7c3aed;
+      --purple2: #a78bfa;
+      --green:   #10b981;
+      --green2:  #34d399;
+      --yellow:  #f59e0b;
+      --red:     #ef4444;
+      --text:    #e2e8f0;
+      --muted:   #64748b;
+      --border:  #1e1e32;
+      --border2: #2a2a45;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      padding: 0 16px 80px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* ── HEADER ── */
+    .header {
+      text-align: center;
+      padding: 28px 0 22px;
+      position: relative;
+    }
+    .header h1 {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 4px;
+      background: linear-gradient(135deg, #c084fc, #7c3aed, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .header .sub {
+      font-size: 10px;
+      letter-spacing: 3px;
+      color: var(--muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 14px;
+    }
+    .card-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    /* ── DATE ROW ── */
+    .date-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .date-label {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--purple2);
+    }
+    .day-badge {
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--bg4);
+      border: 1px solid var(--border2);
+      border-radius: 99px;
+      padding: 4px 12px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    /* ── QUEST CHECKBOXES ── */
+    .quest-item {
+      display: flex;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.15s;
+    }
+    .quest-item:last-child { border-bottom: none; }
+    .quest-item:active { opacity: 0.65; }
+
+    .q-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      border: 2px solid var(--border2);
+      background: var(--bg3);
+      margin-right: 16px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .q-box.on {
+      background: var(--green);
+      border-color: var(--green);
+      transform: scale(1.1);
+    }
+    .q-code {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+    .q-name {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* ── RESULT ── */
+    .result-section {
+      text-align: center;
+      padding: 22px 0 10px;
+    }
+    .score-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      background: var(--bg4);
+      border: 1px solid var(--border2);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .dot.on {
+      background: var(--green);
+      border-color: var(--green);
+      box-shadow: 0 0 10px rgba(16,185,129,0.5);
+      transform: scale(1.15);
+    }
+    .result-badge {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      transition: all 0.3s;
+    }
+    .result-badge.lu { color: var(--green); text-shadow: 0 0 20px rgba(16,185,129,0.4); }
+    .result-badge.fr { color: var(--yellow); text-shadow: 0 0 20px rgba(245,158,11,0.4); }
+    .result-badge.go { color: var(--red); text-shadow: 0 0 20px rgba(239,68,68,0.4); }
+    .score-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* ── STAT ROWS ── */
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+    }
+    .stat-label { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+    /* ── NUMBER CONTROL ── */
+    .num-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .n-btn {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      border: 1px solid var(--border2);
+      background: var(--bg3);
+      color: var(--text);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .n-btn:active { background: var(--purple); border-color: var(--purple); transform: scale(0.92); }
+    .n-val {
+      font-size: 26px;
+      font-weight: 800;
+      min-width: 38px;
+      text-align: center;
+    }
+
+    /* ── PENALTY TAGS ── */
+    .tag-red {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 99px;
+      background: rgba(239,68,68,0.15);
+      color: var(--red);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(239,68,68,0.2);
+    }
+    .tag-green {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 99px;
+      background: rgba(16,185,129,0.12);
+      color: var(--green);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid rgba(16,185,129,0.2);
+    }
+
+    /* ── BUTTON ── */
+    .btn-log {
+      width: 100%;
+      padding: 17px;
+      margin-top: 14px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      color: white;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 20px rgba(124,58,237,0.35);
+    }
+    .btn-log:active { transform: scale(0.97); opacity: 0.9; }
+    .btn-log:disabled {
+      background: var(--bg4);
+      color: var(--muted);
+      box-shadow: none;
+      cursor: default;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── BONUS TRACKER ── */
+    .bonus-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+    .bonus-label { font-size: 12px; color: var(--muted); }
+    .bonus-count { font-size: 22px; font-weight: 900; }
+    .bonus-count span { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--bg4);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 8px 0 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #7c3aed, #a78bfa, #c084fc);
+      transition: width 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    .divider { height: 1px; background: var(--border); margin: 16px 0; }
+
+    .dollar-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+    .dollar-value {
+      font-size: 42px;
+      font-weight: 900;
+      text-align: center;
+      background: linear-gradient(135deg, #10b981, #34d399, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+    .dollar-sub {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ── TABS ── */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab {
+      flex: 1;
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg3);
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-transform: uppercase;
+    }
+    .tab.active {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: white;
+      box-shadow: 0 2px 12px rgba(124,58,237,0.35);
+    }
+    .tab:active { transform: scale(0.96); }
+
+    /* ── LOG TABLE ── */
+    .log-scroll { max-height: 420px; overflow-y: auto; }
+    .log-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .log-table th {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 6px 6px 10px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .log-table td {
+      padding: 11px 6px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .log-table tr:last-child td { border-bottom: none; }
+
+    .rt { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+    .rt.lu { background: rgba(16,185,129,0.15); color: var(--green); }
+    .rt.fr { background: rgba(245,158,11,0.15); color: var(--yellow); }
+    .rt.go { background: rgba(239,68,68,0.15); color: var(--red); }
+
+    .del-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(239,68,68,0.2);
+      background: rgba(239,68,68,0.08);
+      color: var(--red);
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .del-btn:active { background: rgba(239,68,68,0.25); }
+
+    .quest-icons { font-size: 10px; letter-spacing: 1px; color: var(--muted); }
+    .quest-icons .y { color: var(--green); }
+    .quest-icons .n { color: var(--border2); }
+
+    .empty {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    .empty .icon { font-size: 32px; margin-bottom: 8px; }
+
+    /* ── STREAK CARD ── */
+    .streak-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 4px;
+    }
+    .streak-box {
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .streak-box .label { font-size: 10px; color: var(--muted); letter-spacing: 1px; margin-bottom: 10px; }
+    .streak-box .controls { display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .streak-box .val { font-size: 30px; font-weight: 900; min-width: 36px; }
+
+    /* ── RULES CARD ── */
+    .rules-list { display: flex; flex-direction: column; gap: 8px; }
+    .rule-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg3);
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .rule-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .rule-text { font-size: 12px; line-height: 1.5; color: var(--muted); }
+    .rule-text strong { color: var(--text); }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      color: var(--text);
+      padding: 13px 22px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      z-index: 999;
+      white-space: nowrap;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      pointer-events: none;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ── LOGGED OVERLAY ── */
+    .logged-banner {
+      background: rgba(16,185,129,0.08);
+      border: 1px solid rgba(16,185,129,0.2);
+      border-radius: 10px;
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      margin-top: 10px;
+    }
+
+    /* ── STREAK NOTE ── */
+    .streak-note {
+      background: rgba(245,158,11,0.06);
+      border: 1px solid rgba(245,158,11,0.15);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 11px;
+      color: var(--yellow);
+      line-height: 1.6;
+      margin-top: 12px;
+    }
+    .streak-note strong { font-weight: 700; }
+
+    /* ── RANK SYSTEM ── */
+    .rank-hero {
+      text-align: center;
+      padding: 10px 0 20px;
+    }
+    .rank-badge-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .rank-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      border: 3px solid transparent;
+      position: relative;
+      transition: all 0.4s;
+    }
+    .rank-circle.unranked { background: var(--bg4); border-color: var(--border2); font-size: 22px; }
+    .rank-circle.e-rank  { background: rgba(34,197,94,0.15);  border-color: #22c55e; box-shadow: 0 0 20px rgba(34,197,94,0.3); }
+    .rank-circle.d-rank  { background: rgba(59,130,246,0.15); border-color: #3b82f6; box-shadow: 0 0 20px rgba(59,130,246,0.3); }
+    .rank-circle.c-rank  { background: rgba(168,85,247,0.15); border-color: #a855f7; box-shadow: 0 0 20px rgba(168,85,247,0.3); }
+    .rank-circle.b-rank  { background: rgba(239,68,68,0.15);  border-color: #ef4444; box-shadow: 0 0 20px rgba(239,68,68,0.3); }
+    .rank-circle.a-rank  { background: rgba(107,114,128,0.2); border-color: #9ca3af; box-shadow: 0 0 20px rgba(156,163,175,0.3); }
+    .rank-circle.s-rank  { background: rgba(234,179,8,0.15);  border-color: #eab308; box-shadow: 0 0 28px rgba(234,179,8,0.5); }
+
+    .rank-name {
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+    .rank-name.unranked { color: var(--muted); }
+    .rank-name.e-rank   { color: #22c55e; }
+    .rank-name.d-rank   { color: #3b82f6; }
+    .rank-name.c-rank   { color: #a855f7; }
+    .rank-name.b-rank   { color: #ef4444; }
+    .rank-name.a-rank   { color: #9ca3af; }
+    .rank-name.s-rank   { color: #eab308; text-shadow: 0 0 16px rgba(234,179,8,0.6); }
+
+    .rank-reward-current {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      font-style: italic;
+    }
+
+    .rank-next-section {
+      margin: 16px 0 4px;
+    }
+    .rank-next-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .rank-next-label span:last-child { color: var(--text); font-weight: 700; }
+
+    .rank-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--bg4);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .rank-progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .rank-progress-fill.e-rank { background: linear-gradient(90deg, #16a34a, #22c55e); }
+    .rank-progress-fill.d-rank { background: linear-gradient(90deg, #2563eb, #3b82f6); }
+    .rank-progress-fill.c-rank { background: linear-gradient(90deg, #9333ea, #a855f7); }
+    .rank-progress-fill.b-rank { background: linear-gradient(90deg, #dc2626, #ef4444); }
+    .rank-progress-fill.a-rank { background: linear-gradient(90deg, #6b7280, #9ca3af); }
+    .rank-progress-fill.s-rank { background: linear-gradient(90deg, #ca8a04, #eab308); }
+    .rank-progress-fill.maxed  { background: linear-gradient(90deg, #eab308, #fde047); }
+
+    /* ── RANK LADDER ── */
+    .rank-ladder { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+    .rank-rung {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg3);
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .rank-rung.unlocked {
+      border-color: var(--rung-color, var(--border2));
+      background: var(--rung-bg, var(--bg3));
+    }
+    .rank-rung.current {
+      border-width: 2px;
+      border-color: var(--rung-color, var(--border2));
+      background: var(--rung-bg, var(--bg3));
+    }
+    .rank-rung.current::before {
+      content: 'CURRENT';
+      position: absolute;
+      top: 6px; right: 8px;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--rung-color, var(--muted));
+      opacity: 0.8;
+    }
+    .rank-rung.locked { opacity: 0.45; }
+
+    .rung-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+      border: 2px solid var(--rung-color, var(--border2));
+      background: var(--rung-bg, var(--bg4));
+    }
+    .rung-info { flex: 1; min-width: 0; }
+    .rung-rank {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      color: var(--rung-color, var(--muted));
+    }
+    .rung-reward {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rung-days {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .rung-days.done { color: var(--rung-color, var(--green)); }
+    .rung-check {
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<div class="header">
+  <h1>⚡ ALL IN SYSTEM</h1>
+  <div class="sub">DAILY QUEST LOG</div>
+</div>
+
+<!-- ═══════════════ TODAY'S QUESTS ═══════════════ -->
+<div class="card" id="questCard">
+  <div class="card-title">🎯 Today's Quests</div>
+
+  <div class="date-row">
+    <span class="date-label" id="todayLabel"></span>
+    <span class="day-badge">Day #<span id="dayNum">—</span></span>
+  </div>
+
+  <div id="questList">
+    <div class="quest-item" onclick="toggleQ('np')" id="qi-np">
+      <div class="q-box" id="qb-np"></div>
+      <div>
+        <div class="q-code">🚫 NP</div>
+        <div class="q-name">No Porn</div>
+      </div>
+    </div>
+    <div class="quest-item" onclick="toggleQ('mr')" id="qi-mr">
+      <div class="q-box" id="qb-mr"></div>
+      <div>
+        <div class="q-code">🌅 MR</div>
+        <div class="q-name">Morning Routine</div>
+      </div>
+    </div>
+    <div class="quest-item" onclick="toggleQ('steps')" id="qi-steps">
+      <div class="q-box" id="qb-steps"></div>
+      <div>
+        <div class="q-code">👟 8K</div>
+        <div class="q-name">8,000 Steps</div>
+      </div>
+    </div>
+    <div class="quest-item" onclick="toggleQ('nt')" id="qi-nt">
+      <div class="q-box" id="qb-nt"></div>
+      <div>
+        <div class="q-code">🥗 NT</div>
+        <div class="q-name">Nutrition Tracked</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Score & Result -->
+  <div class="result-section">
+    <div class="score-dots">
+      <div class="dot" id="d0"></div>
+      <div class="dot" id="d1"></div>
+      <div class="dot" id="d2"></div>
+      <div class="dot" id="d3"></div>
+    </div>
+    <div class="result-badge go" id="resultBadge">GAME OVER ❌</div>
+    <div class="score-sub">Score: <span id="scoreNum">0</span> / 4</div>
+  </div>
+
+  <!-- Penalty -->
+  <div class="stat-row">
+    <span class="stat-label">⚠️ Penalty</span>
+    <span id="penaltyEl"></span>
+  </div>
+
+  <!-- Bonus Quests -->
+  <div style="margin-top:4px;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--muted);padding:12px 0 10px;border-top:1px solid var(--border);">⭐ BONUS QUESTS — <span id="bonusTotalLabel" style="color:var(--yellow)">0 / 4 pts</span></div>
+    <div class="quest-item" onclick="toggleB('workout')" id="qi-workout">
+      <div class="q-box" id="qb-workout" style="border-color:rgba(234,179,8,0.4);background:rgba(234,179,8,0.05);"></div>
+      <div>
+        <div class="q-code">💪 WO</div>
+        <div class="q-name">Working Out</div>
+      </div>
+      <div style="margin-left:auto;font-size:11px;font-weight:700;color:var(--yellow);opacity:0.7;">+1</div>
+    </div>
+    <div class="quest-item" onclick="toggleB('cals')" id="qi-cals">
+      <div class="q-box" id="qb-cals" style="border-color:rgba(234,179,8,0.4);background:rgba(234,179,8,0.05);"></div>
+      <div>
+        <div class="q-code">🔥 CAL</div>
+        <div class="q-name">&lt; 1,800 Calories</div>
+      </div>
+      <div style="margin-left:auto;font-size:11px;font-weight:700;color:var(--yellow);opacity:0.7;">+1</div>
+    </div>
+    <div class="quest-item" onclick="toggleB('protein')" id="qi-protein">
+      <div class="q-box" id="qb-protein" style="border-color:rgba(234,179,8,0.4);background:rgba(234,179,8,0.05);"></div>
+      <div>
+        <div class="q-code">🥩 PRO</div>
+        <div class="q-name">&gt; 160g Protein</div>
+      </div>
+      <div style="margin-left:auto;font-size:11px;font-weight:700;color:var(--yellow);opacity:0.7;">+1</div>
+    </div>
+    <div class="quest-item" onclick="toggleB('sleep')" id="qi-sleep" style="border-bottom:none;">
+      <div class="q-box" id="qb-sleep" style="border-color:rgba(234,179,8,0.4);background:rgba(234,179,8,0.05);"></div>
+      <div>
+        <div class="q-code">😴 SLP</div>
+        <div class="q-name">7+ Hours of Sleep</div>
+      </div>
+      <div style="margin-left:auto;font-size:11px;font-weight:700;color:var(--yellow);opacity:0.7;">+1</div>
+    </div>
+  </div>
+
+  <button class="btn-log" id="logBtn" onclick="logToday()">⚡ LOG TODAY</button>
+  <div id="loggedBanner" style="display:none" class="logged-banner">
+    ✓ Today has been logged!
+    <button onclick="undoToday()" style="
+      margin-left:10px;
+      padding:3px 11px;
+      border-radius:8px;
+      border:1px solid rgba(16,185,129,0.4);
+      background:transparent;
+      color:#10b981;
+      font-size:11px;
+      font-weight:700;
+      cursor:pointer;
+      letter-spacing:0.5px;
+    ">✏️ Edit</button>
+  </div>
+</div>
+
+<!-- ═══════════════ STREAK CARD ═══════════════ -->
+<div class="card">
+  <div class="card-title">🔥 Streak System</div>
+  <div class="streak-grid">
+    <div class="streak-box">
+      <div class="label">CURRENT STREAK</div>
+      <div class="controls">
+        <button class="n-btn" onclick="adjStreak(-1)">−</button>
+        <span class="val" id="streakEl">0</span>
+        <button class="n-btn" onclick="adjStreak(1)">+</button>
+      </div>
+    </div>
+    <div class="streak-box">
+      <div class="label">🏆 BEST STREAK</div>
+      <div class="controls">
+        <button class="n-btn" onclick="adjBest(-1)">−</button>
+        <span class="val" id="bestEl">0</span>
+        <button class="n-btn" onclick="adjBest(1)">+</button>
+      </div>
+    </div>
+  </div>
+  <div class="streak-note">
+    <strong>📖 Streak Rules:</strong><br>
+    🟢 LEVEL UP → +1 to streak<br>
+    🟡 FREEZE → streak stays the same<br>
+    🔴 GAME OVER → streak resets to 0<br>
+    Update manually each day after logging.
+  </div>
+</div>
+
+<!-- ═══════════════ RANK SYSTEM ═══════════════ -->
+<div class="card">
+  <div class="card-title">🏅 Rank System</div>
+
+  <!-- Current Rank Hero -->
+  <div class="rank-hero">
+    <div class="rank-badge-wrap">
+      <div class="rank-circle" id="rankCircle">🔒</div>
+      <div class="rank-name" id="rankName">UNRANKED</div>
+      <div class="rank-reward-current" id="rankRewardCurrent">Reach a 3-day streak to unlock E-Rank</div>
+    </div>
+  </div>
+
+  <!-- Progress to Next Rank -->
+  <div class="rank-next-section" id="rankNextSection">
+    <div class="rank-next-label">
+      <span id="rankNextLabel">Next: E-Rank 🟢</span>
+      <span id="rankNextDays">0 / 3 days</span>
+    </div>
+    <div class="rank-progress-bar">
+      <div class="rank-progress-fill e-rank" id="rankProgressFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- Full Rank Ladder -->
+  <div class="rank-ladder" id="rankLadder"></div>
+</div>
+
+<!-- ═══════════════ BONUS TRACKER ═══════════════ -->
+<div class="card">
+  <div class="card-title">⭐ Bonus Tracker</div>
+  <div class="bonus-top">
+    <span class="bonus-label">Total Points Accumulated</span>
+    <span class="bonus-count"><span id="totalBonusEl">0</span><span> / 250</span></span>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="bonusBar" style="width:0%"></div>
+  </div>
+  <div class="progress-meta">
+    <span id="bonusPctEl">0% to goal</span>
+    <span>250 pts = $1,000</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="dollar-label">DOLLAR VALUE (1 PT = $4)</div>
+  <div class="dollar-value" id="dollarEl">$0</div>
+  <div class="dollar-sub" id="dollarSubEl">Keep stacking — you've got this 💰</div>
+</div>
+
+<!-- ═══════════════ QUEST LOG ═══════════════ -->
+<div class="card">
+  <div class="card-title">📋 Quest Log</div>
+  <div class="tabs">
+    <div class="tab active" id="tab-today" onclick="setView('today')">TODAY</div>
+    <div class="tab" id="tab-week" onclick="setView('week')">THIS WEEK</div>
+    <div class="tab" id="tab-all" onclick="setView('all')">ALL TIME</div>
+  </div>
+  <div class="log-scroll">
+    <table class="log-table">
+      <thead>
+        <tr>
+          <th>DATE</th>
+          <th>QUESTS</th>
+          <th>RESULT</th>
+          <th>🔥</th>
+          <th>⭐</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="logBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════ RULES CARD ═══════════════ -->
+<div class="card">
+  <div class="card-title">📖 System Rules</div>
+  <div class="rules-list">
+    <div class="rule-item">
+      <div class="rule-icon">🟢</div>
+      <div class="rule-text"><strong>LEVEL UP ✅</strong> — All 4 quests complete. Score = 4. No penalty.</div>
+    </div>
+    <div class="rule-item">
+      <div class="rule-icon">🟡</div>
+      <div class="rule-text"><strong>FREEZE ⚠️</strong> — 3 quests complete. Score = 3. No penalty. Streak holds.</div>
+    </div>
+    <div class="rule-item">
+      <div class="rule-icon">🔴</div>
+      <div class="rule-text"><strong>GAME OVER ❌</strong> — 0–2 quests complete. <strong>-50 pt Penalty.</strong> Streak resets to 0.</div>
+    </div>
+    <div class="rule-item">
+      <div class="rule-icon">⭐</div>
+      <div class="rule-text"><strong>Bonus Points</strong> — Enter 0–4 bonus pts per day. They accumulate to 250. Every point = $4 real value.</div>
+    </div>
+    <div class="rule-item">
+      <div class="rule-icon">⏱️</div>
+      <div class="rule-text"><strong>Under 15 seconds</strong> — Tap your 4 checkboxes, hit LOG TODAY. Done.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ TOAST ═══════════════ -->
+<div class="toast" id="toast"></div>
+
+<!-- ═══════════════ SCRIPT ═══════════════ -->
+<script>
+// ── DATA ──
+let entries  = JSON.parse(localStorage.getItem('allin_entries') || '[]');
+let streak   = parseInt(localStorage.getItem('allin_streak') || '0');
+let best     = parseInt(localStorage.getItem('allin_best') || '0');
+let view     = 'today';
+let todayStr = new Date().toISOString().slice(0, 10);
+
+// Today draft (lives for the day, supports refresh)
+let draft = JSON.parse(localStorage.getItem('allin_draft_' + todayStr) || 'null') || {
+  np: false, mr: false, steps: false, nt: false,
+  workout: false, cals: false, protein: false, sleep: false
+};
+
+// ── INIT ──
+function init() {
+  // Date display
+  const now = new Date();
+  document.getElementById('todayLabel').textContent = now.toLocaleDateString('en-US', {
+    weekday: 'long', month: 'short', day: 'numeric'
+  });
+
+  // Day #
+  document.getElementById('dayNum').textContent = entries.length + 1;
+
+  // Restore checkboxes
+  ['np','mr','steps','nt'].forEach(k => setBox(k, draft[k]));
+  ['workout','cals','protein','sleep'].forEach(k => setBonusBox(k, draft[k]));
+
+  // Streak
+  document.getElementById('streakEl').textContent = streak;
+  document.getElementById('bestEl').textContent   = best;
+
+  // Bonus label
+  updateBonusQuestLabel();
+
+  // Check if today already logged
+  const todayEntry = entries.find(e => e.date === todayStr);
+  if (todayEntry) lockTodayUI(todayEntry);
+
+  updateScore();
+  updateRankCard();
+  updateBonusTracker();
+  renderLog();
+  saveDraft();
+}
+
+// ── CHECKBOX ──
+function toggleQ(k) {
+  if (document.getElementById('logBtn').disabled) return;
+  draft[k] = !draft[k];
+  setBox(k, draft[k]);
+  updateScore();
+  saveDraft();
+}
+
+function setBox(k, on) {
+  const el = document.getElementById('qb-' + k);
+  if (on) {
+    el.classList.add('on');
+    el.textContent = '✓';
+  } else {
+    el.classList.remove('on');
+    el.textContent = '';
+  }
+}
+
+// ── SCORE ──
+function calcScore() {
+  return (draft.np?1:0) + (draft.mr?1:0) + (draft.steps?1:0) + (draft.nt?1:0);
+}
+function calcResult(s) {
+  if (s === 4) return 'LEVEL UP ✅';
+  if (s === 3) return 'FREEZE ⚠️';
+  return 'GAME OVER ❌';
+}
+function calcPenalty(r) { return r === 'GAME OVER ❌' ? 50 : 0; }
+
+function updateScore() {
+  const s = calcScore();
+  const r = calcResult(s);
+  const p = calcPenalty(r);
+
+  // Dots
+  for (let i = 0; i < 4; i++) {
+    document.getElementById('d' + i).classList.toggle('on', i < s);
+  }
+
+  // Score number
+  document.getElementById('scoreNum').textContent = s;
+
+  // Badge
+  const badge = document.getElementById('resultBadge');
+  badge.textContent = r;
+  badge.className = 'result-badge ' + (s===4?'lu':s===3?'fr':'go');
+
+  // Penalty
+  const penEl = document.getElementById('penaltyEl');
+  penEl.innerHTML = p > 0
+    ? `<span class="tag-red">−${p} pts</span>`
+    : `<span class="tag-green">None ✓</span>`;
+}
+
+// ── BONUS CHECKBOXES ──
+function toggleB(k) {
+  if (document.getElementById('logBtn').disabled) return;
+  draft[k] = !draft[k];
+  setBonusBox(k, draft[k]);
+  updateBonusQuestLabel();
+  saveDraft();
+}
+
+function setBonusBox(k, on) {
+  const el = document.getElementById('qb-' + k);
+  if (!el) return;
+  if (on) {
+    el.classList.add('on');
+    el.style.background = 'rgba(234,179,8,0.85)';
+    el.style.borderColor = '#eab308';
+    el.textContent = '✓';
+  } else {
+    el.classList.remove('on');
+    el.style.background = 'rgba(234,179,8,0.05)';
+    el.style.borderColor = 'rgba(234,179,8,0.4)';
+    el.textContent = '';
+  }
+}
+
+function calcBonus() {
+  return (draft.workout?1:0) + (draft.cals?1:0) + (draft.protein?1:0) + (draft.sleep?1:0);
+}
+
+function updateBonusQuestLabel() {
+  const b = calcBonus();
+  document.getElementById('bonusTotalLabel').textContent = b + ' / 4 pts';
+}
+
+// ── STREAK ──
+function adjStreak(d) {
+  const prev = streak;
+  streak = Math.max(0, streak + d);
+  document.getElementById('streakEl').textContent = streak;
+  if (streak > best) { best = streak; document.getElementById('bestEl').textContent = best; saveBest(); }
+  saveStreak();
+  updateRankCard();
+  // Announce rank unlock if just crossed a threshold
+  const prevRank = getCurrentRankIndex(prev);
+  const newRank  = getCurrentRankIndex(streak);
+  if (newRank > prevRank && newRank >= 0) {
+    showToast('🏅 RANK UP! You unlocked ' + RANKS[newRank].label + '!');
+  }
+}
+function adjBest(d) {
+  best = Math.max(0, best + d);
+  document.getElementById('bestEl').textContent = best;
+  saveBest();
+}
+function saveStreak() { localStorage.setItem('allin_streak', streak); }
+function saveBest()   { localStorage.setItem('allin_best', best); }
+
+// ── LOG ──
+function logToday() {
+  const s = calcScore();
+  const r = calcResult(s);
+  const p = calcPenalty(r);
+
+  const entry = {
+    id:      Date.now(),
+    date:    todayStr,
+    dayNum:  entries.length + 1,
+    np:      draft.np,
+    mr:      draft.mr,
+    steps:   draft.steps,
+    nt:      draft.nt,
+    score:   s,
+    result:  r,
+    bonus:   calcBonus(),
+    workout: draft.workout, cals: draft.cals, protein: draft.protein, sleep: draft.sleep,
+    streak:  streak,
+    penalty: p
+  };
+
+  entries.push(entry);
+  localStorage.setItem('allin_entries', JSON.stringify(entries));
+
+  lockTodayUI(entry);
+  updateBonusTracker();
+  renderLog();
+
+  const msgs = {
+    'LEVEL UP ✅':  '⚡ LEVEL UP! Day #' + entry.dayNum + ' complete!',
+    'FREEZE ⚠️':    '⚠️ FREEZE — streak holds. Day #' + entry.dayNum,
+    'GAME OVER ❌': '❌ GAME OVER — reset & come back stronger.'
+  };
+  showToast(msgs[r] || 'Logged!');
+}
+
+// ── UNDO TODAY ──
+function undoToday() {
+  // Remove today's entry from the log
+  entries = entries.filter(e => e.date !== todayStr);
+  localStorage.setItem('allin_entries', JSON.stringify(entries));
+
+  // Re-enable the quest form
+  document.querySelectorAll('.quest-item').forEach(el => el.style.pointerEvents = '');
+  const btn = document.getElementById('logBtn');
+  btn.disabled = false;
+  btn.textContent = '⚡ LOG TODAY';
+  document.getElementById('loggedBanner').style.display = 'none';
+
+  // Update day # (one fewer entry now)
+  document.getElementById('dayNum').textContent = entries.length + 1;
+
+  // Refresh dependent UI
+  updateBonusTracker();
+  renderLog();
+  showToast('✏️ Entry cleared — fix your answers and re-log!');
+}
+
+function lockTodayUI(entry) {
+  // Restore state from the logged entry
+  ['np','mr','steps','nt'].forEach(k => setBox(k, entry[k]));
+  ['workout','cals','protein','sleep'].forEach(k => setBonusBox(k, entry[k] || false));
+  // Restore bonus label
+  const b = (entry.workout?1:0)+(entry.cals?1:0)+(entry.protein?1:0)+(entry.sleep?1:0);
+  document.getElementById('bonusTotalLabel').textContent = b + ' / 4 pts';
+
+  // Disable interactions
+  document.querySelectorAll('.quest-item').forEach(el => el.style.pointerEvents = 'none');
+  const btn = document.getElementById('logBtn');
+  btn.disabled = true;
+  btn.textContent = '✓ Logged for Today';
+  document.getElementById('loggedBanner').style.display = 'block';
+
+  // Update score display from entry
+  const s = entry.score;
+  for (let i = 0; i < 4; i++) document.getElementById('d'+i).classList.toggle('on', i < s);
+  document.getElementById('scoreNum').textContent = s;
+  const badge = document.getElementById('resultBadge');
+  badge.textContent = entry.result;
+  badge.className = 'result-badge ' + (s===4?'lu':s===3?'fr':'go');
+  const p = entry.penalty;
+  const penEl = document.getElementById('penaltyEl');
+  penEl.innerHTML = p > 0
+    ? `<span class="tag-red">−${p} pts</span>`
+    : `<span class="tag-green">None ✓</span>`;
+}
+
+// ── RANK SYSTEM ──
+const RANKS = [
+  { id: 'e-rank', label: '🟢 E-RANK',  days: 3,   emoji: '🟢', cssColor: '#22c55e', cssBg: 'rgba(34,197,94,0.12)',   reward: 'Nanoleaf PC Screen Mirror Lightstrip' },
+  { id: 'd-rank', label: '🔵 D-RANK',  days: 7,   emoji: '🔵', cssColor: '#3b82f6', cssBg: 'rgba(59,130,246,0.12)',  reward: 'dbrand Darkplates (Matte Black/Red)' },
+  { id: 'c-rank', label: '🟣 C-RANK',  days: 14,  emoji: '🟣', cssColor: '#a855f7', cssBg: 'rgba(168,85,247,0.12)', reward: 'Monitor Stand (light wood aesthetic)' },
+  { id: 'b-rank', label: '🔴 B-RANK',  days: 30,  emoji: '🔴', cssColor: '#ef4444', cssBg: 'rgba(239,68,68,0.12)',   reward: 'SteelSeries Arctis Nova 7P Gen 2' },
+  { id: 'a-rank', label: '⚫ A-RANK',  days: 60,  emoji: '⚫', cssColor: '#9ca3af', cssBg: 'rgba(107,114,128,0.15)', reward: 'Life-Sized Hylian Shield + Wall Mount' },
+  { id: 's-rank', label: '🟡 S-RANK',  days: 120, emoji: '🟡', cssColor: '#eab308', cssBg: 'rgba(234,179,8,0.12)',   reward: 'Full Secretlab MAGNUS Pro Setup' },
+];
+
+function getCurrentRankIndex(s) {
+  // Returns index of highest unlocked rank, or -1 if none
+  let idx = -1;
+  for (let i = 0; i < RANKS.length; i++) {
+    if (s >= RANKS[i].days) idx = i;
+  }
+  return idx;
+}
+
+function updateRankCard() {
+  const s        = streak; // current streak
+  const cur      = getCurrentRankIndex(s);
+  const curRank  = cur >= 0 ? RANKS[cur] : null;
+  const nextRank = cur < RANKS.length - 1 ? RANKS[cur + 1] : null;
+
+  // ── Hero ──
+  const circle   = document.getElementById('rankCircle');
+  const nameEl   = document.getElementById('rankName');
+  const rewardEl = document.getElementById('rankRewardCurrent');
+
+  if (!curRank) {
+    circle.className  = 'rank-circle unranked';
+    circle.textContent = '🔒';
+    nameEl.className   = 'rank-name unranked';
+    nameEl.textContent = 'UNRANKED';
+    rewardEl.textContent = 'Reach a 3-day streak to unlock E-Rank';
+  } else {
+    circle.className   = 'rank-circle ' + curRank.id;
+    circle.textContent = curRank.emoji;
+    nameEl.className   = 'rank-name ' + curRank.id;
+    nameEl.textContent = curRank.label.split(' ').slice(1).join(' '); // e.g. "E-RANK"
+    rewardEl.textContent = '🎁 ' + curRank.reward;
+  }
+
+  // ── Next rank progress ──
+  const nextSection = document.getElementById('rankNextSection');
+  if (!nextRank) {
+    // S-Rank maxed out
+    nextSection.innerHTML = `<div style="text-align:center;padding:8px 0;">
+      <div style="font-size:13px;font-weight:700;color:#eab308;">🏆 MAXIMUM RANK ACHIEVED</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px;">You've unlocked the full Secretlab MAGNUS Pro Setup. Legendary.</div>
+      <div class="rank-progress-bar" style="margin-top:10px;"><div class="rank-progress-fill maxed" style="width:100%"></div></div>
+    </div>`;
+  } else {
+    const prevDays = curRank ? curRank.days : 0;
+    const needed   = nextRank.days - prevDays;
+    const have     = Math.max(0, s - prevDays);
+    const pct      = Math.min(100, (have / needed) * 100);
+
+    nextSection.innerHTML = `
+      <div class="rank-next-label">
+        <span>Next: <strong style="color:${nextRank.cssColor}">${nextRank.label}</strong></span>
+        <span id="rankNextDays">${s} / ${nextRank.days} days</span>
+      </div>
+      <div class="rank-progress-bar">
+        <div class="rank-progress-fill ${nextRank.id}" style="width:${pct}%"></div>
+      </div>
+      <div style="font-size:10px;color:var(--muted);margin-top:5px;text-align:right">${nextRank.days - s} more day${nextRank.days - s === 1 ? '' : 's'} to unlock: ${nextRank.reward}</div>
+    `;
+  }
+
+  // ── Ladder ──
+  const ladder = document.getElementById('rankLadder');
+  ladder.innerHTML = RANKS.map((r, i) => {
+    const unlocked = s >= r.days;
+    const isCurrent = i === cur;
+    const state = isCurrent ? 'current' : unlocked ? 'unlocked' : 'locked';
+
+    return `<div class="rank-rung ${state}"
+      style="--rung-color:${r.cssColor};--rung-bg:${unlocked ? r.cssBg : 'var(--bg3)'}">
+      <div class="rung-dot" style="${unlocked ? '' : 'opacity:0.4'}">${unlocked ? r.emoji : '🔒'}</div>
+      <div class="rung-info">
+        <div class="rung-rank">${r.label}</div>
+        <div class="rung-reward">${r.reward}</div>
+      </div>
+      <div class="rung-days ${unlocked ? 'done' : ''}">${r.days}d</div>
+      <div class="rung-check">${unlocked ? '✅' : ''}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── BONUS TRACKER ──
+function updateBonusTracker() {
+  const total  = entries.reduce((sum, e) => sum + (e.bonus || 0), 0);
+  const pct    = Math.min(100, (total / 250) * 100);
+  const dollar = total * 4;
+
+  document.getElementById('totalBonusEl').textContent = total;
+  document.getElementById('bonusBar').style.width     = pct + '%';
+  document.getElementById('bonusPctEl').textContent   = Math.round(pct) + '% to goal';
+  document.getElementById('dollarEl').textContent     = '$' + dollar.toLocaleString('en-US');
+
+  let sub = 'Keep stacking — you\'ve got this 💰';
+  if (total >= 250) sub = '🏆 GOAL REACHED! You earned $1,000!';
+  else if (total >= 200) sub = `${250-total} pts left — almost there!`;
+  else if (total >= 100) sub = `$${(250-total)*4} remaining to your goal`;
+  document.getElementById('dollarSubEl').textContent = sub;
+}
+
+// ── VIEWS ──
+function setView(v) {
+  view = v;
+  ['today','week','all'].forEach(t => {
+    document.getElementById('tab-'+t).classList.toggle('active', t === v);
+  });
+  renderLog();
+}
+
+function renderLog() {
+  const now = Date.now();
+  const weekMs = 7 * 24 * 60 * 60 * 1000;
+
+  let filtered = [...entries].reverse();
+  if (view === 'today') {
+    filtered = filtered.filter(e => e.date === todayStr);
+  } else if (view === 'week') {
+    filtered = filtered.filter(e => {
+      const d = new Date(e.date + 'T12:00:00').getTime();
+      return (now - d) <= weekMs;
+    });
+  }
+
+  const tbody = document.getElementById('logBody');
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="6"><div class="empty">
+      <div class="icon">${view==='today'?'🎯':view==='week'?'📅':'📋'}</div>
+      ${view==='today' ? 'No entry yet today.<br>Complete your quests &amp; log!' :
+        view==='week'  ? 'No entries this week yet.' : 'No entries yet.<br>Day 1 starts now.'}
+    </div></td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(e => {
+    const d = new Date(e.date + 'T12:00:00');
+    const ds = d.toLocaleDateString('en-US', { month:'short', day:'numeric' });
+    const rc = e.result.includes('LEVEL')?'lu': e.result.includes('FREEZE')?'fr':'go';
+    const shortR = e.result.includes('LEVEL') ? 'LVL UP ✅' : e.result.includes('FREEZE') ? 'FREEZE ⚠️' : 'G.OVER ❌';
+
+    const qi = k => e[k]
+      ? `<span class="y">✓</span>`
+      : `<span class="n">✗</span>`;
+
+    return `<tr>
+      <td style="white-space:nowrap">
+        <div style="font-size:12px;font-weight:700;">${ds}</div>
+        <div style="font-size:10px;color:var(--muted)">D#${e.dayNum}</div>
+      </td>
+      <td>
+        <span class="quest-icons">${qi('np')}${qi('mr')}${qi('steps')}${qi('nt')}</span>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px">${e.score}/4</div>
+      </td>
+      <td><span class="rt ${rc}">${shortR}</span></td>
+      <td style="font-size:13px;font-weight:700;">🔥${e.streak}</td>
+      <td style="font-size:13px;font-weight:700;">⭐${e.bonus}</td>
+      <td><button class="del-btn" onclick="deleteEntry(${e.id})">×</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function deleteEntry(id) {
+  entries = entries.filter(e => e.id !== id);
+  localStorage.setItem('allin_entries', JSON.stringify(entries));
+  updateBonusTracker();
+  renderLog();
+  showToast('Entry removed');
+}
+
+// ── DRAFT ──
+function saveDraft() {
+  localStorage.setItem('allin_draft_' + todayStr, JSON.stringify(draft));
+}
+
+// ── TOAST ──
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ── GO ──
+init();
+</script>
+</body>
+</html>
