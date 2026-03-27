@@ -441,6 +441,165 @@
     .rule-text { font-size: 12px; line-height: 1.5; color: var(--muted); }
     .rule-text strong { color: var(--text); }
 
+    /* ── EDIT PAST DAY MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 1000;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal-sheet {
+      background: var(--bg2);
+      border: 1px solid var(--border2);
+      border-radius: 24px 24px 0 0;
+      padding: 28px 20px 40px;
+      width: 100%;
+      max-width: 500px;
+      transform: translateY(100%);
+      transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+    .modal-overlay.open .modal-sheet {
+      transform: translateY(0);
+    }
+    .modal-handle {
+      width: 40px; height: 4px;
+      background: var(--border2);
+      border-radius: 99px;
+      margin: 0 auto 20px;
+    }
+    .modal-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: var(--purple2);
+      text-align: center;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+    }
+    .modal-date-picker {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border2);
+      background: var(--bg3);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 18px;
+      outline: none;
+      -webkit-appearance: none;
+    }
+    .modal-date-picker:focus { border-color: var(--purple); }
+    .modal-quest-list { margin-bottom: 14px; }
+    .modal-quest-item {
+      display: flex;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+    .modal-quest-item:last-child { border-bottom: none; }
+    .mq-box {
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      border: 2px solid var(--border2);
+      background: var(--bg3);
+      margin-right: 14px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .mq-box.on { background: var(--green); border-color: var(--green); }
+    .mq-box.on-yellow { background: rgba(234,179,8,0.85); border-color: #eab308; }
+    .modal-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      padding: 10px 0 6px;
+      border-top: 1px solid var(--border);
+      margin-top: 4px;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .btn-cancel {
+      flex: 1;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border2);
+      background: var(--bg3);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-save-past {
+      flex: 2;
+      padding: 14px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #7c3aed, #6d28d9);
+      color: white;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(124,58,237,0.35);
+    }
+    .btn-save-past:active { opacity: 0.85; transform: scale(0.97); }
+    .modal-streak-note {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+    .modal-existing-badge {
+      background: rgba(245,158,11,0.1);
+      border: 1px solid rgba(245,158,11,0.25);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 11px;
+      color: var(--yellow);
+      margin-bottom: 14px;
+      text-align: center;
+      display: none;
+    }
+
+    /* ── EDIT PAST BTN in log table ── */
+    .edit-btn {
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(124,58,237,0.25);
+      background: rgba(124,58,237,0.08);
+      color: var(--purple2);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+      margin-right: 4px;
+    }
+    .edit-btn:active { background: rgba(124,58,237,0.25); }
+
     /* ── TOAST ── */
     .toast {
       position: fixed;
@@ -900,6 +1059,91 @@
   </div>
 </div>
 
+<!-- ═══════════════ EDIT PAST DAY BUTTON ═══════════════ -->
+<div style="text-align:center;margin-bottom:14px;">
+  <button onclick="openEditModal()" style="
+    padding:10px 24px;
+    border-radius:12px;
+    border:1px solid var(--border2);
+    background:var(--bg2);
+    color:var(--purple2);
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    cursor:pointer;
+    text-transform:uppercase;
+  ">📅 Edit / Add Past Day</button>
+</div>
+
+<!-- ═══════════════ EDIT PAST DAY MODAL ═══════════════ -->
+<div class="modal-overlay" id="editModal" onclick="closeEditModal(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">📅 Edit Past Day</div>
+
+    <label style="font-size:11px;color:var(--muted);letter-spacing:1px;font-weight:700;">SELECT DATE</label>
+    <input type="date" class="modal-date-picker" id="editDate"
+      min="2024-03-24" max=""
+      onchange="onEditDateChange()" style="margin-top:6px;" />
+
+    <div class="modal-existing-badge" id="editExistingBadge">
+      ⚠️ An entry already exists for this day — saving will overwrite it.
+    </div>
+
+    <!-- Core Quests -->
+    <div class="modal-section-label">🎯 Core Quests</div>
+    <div class="modal-quest-list">
+      <div class="modal-quest-item" onclick="toggleMQ('mnp')">
+        <div class="mq-box" id="mqb-mnp"></div>
+        <div><div class="q-code" style="font-size:13px;">🚫 NP — No Porn</div></div>
+      </div>
+      <div class="modal-quest-item" onclick="toggleMQ('mmr')">
+        <div class="mq-box" id="mqb-mmr"></div>
+        <div><div class="q-code" style="font-size:13px;">🌅 MR — Morning Routine</div></div>
+      </div>
+      <div class="modal-quest-item" onclick="toggleMQ('msteps')">
+        <div class="mq-box" id="mqb-msteps"></div>
+        <div><div class="q-code" style="font-size:13px;">👟 8K — 8,000 Steps</div></div>
+      </div>
+      <div class="modal-quest-item" onclick="toggleMQ('mnt')">
+        <div class="mq-box" id="mqb-mnt"></div>
+        <div><div class="q-code" style="font-size:13px;">🥗 NT — Nutrition Tracked</div></div>
+      </div>
+    </div>
+
+    <!-- Bonus Quests -->
+    <div class="modal-section-label" style="border-top:1px solid var(--border);margin-top:0;">⭐ Bonus Quests</div>
+    <div class="modal-quest-list">
+      <div class="modal-quest-item" onclick="toggleMB('mworkout')">
+        <div class="mq-box" id="mqb-mworkout"></div>
+        <div><div class="q-code" style="font-size:13px;">💪 WO — Working Out</div></div>
+        <div style="margin-left:auto;font-size:11px;font-weight:700;color:var(--yellow);opacity:0.7;">+1</div>
+      </div>
+      <div class="modal-quest-item" onclick="toggleMB('mcals')">
+        <div class="mq-box" id="mqb-mcals"></div>
+        <div><div class="q-code" style="font-size:13px;">🔥 CAL — &lt; 1,800 Calories</div></div>
+        <div style="margin-left:auto;font-size:11px;font-weight:700;color:var(--yellow);opacity:0.7;">+1</div>
+      </div>
+      <div class="modal-quest-item" onclick="toggleMB('mprotein')">
+        <div class="mq-box" id="mqb-mprotein"></div>
+        <div><div class="q-code" style="font-size:13px;">🥩 PRO — &gt; 160g Protein</div></div>
+        <div style="margin-left:auto;font-size:11px;font-weight:700;color:var(--yellow);opacity:0.7;">+1</div>
+      </div>
+      <div class="modal-quest-item" onclick="toggleMB('msleep')" style="border-bottom:none;">
+        <div class="mq-box" id="mqb-msleep"></div>
+        <div><div class="q-code" style="font-size:13px;">😴 SLP — 7+ Hours Sleep</div></div>
+        <div style="margin-left:auto;font-size:11px;font-weight:700;color:var(--yellow);opacity:0.7;">+1</div>
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeEditModal()">Cancel</button>
+      <button class="btn-save-past" onclick="savePastEntry()">⚡ Save Entry</button>
+    </div>
+    <div class="modal-streak-note">Streak will auto-recalculate across all entries after saving.</div>
+  </div>
+</div>
+
 <!-- ═══════════════ TOAST ═══════════════ -->
 <div class="toast" id="toast"></div>
 
@@ -911,6 +1155,9 @@ let streak   = parseInt(localStorage.getItem('allin_streak') || '0');
 let best     = parseInt(localStorage.getItem('allin_best') || '0');
 let view     = 'today';
 let todayStr = new Date().toISOString().slice(0, 10);
+
+// Modal draft state
+let modalDraft = { mnp:false, mmr:false, msteps:false, mnt:false, mworkout:false, mcals:false, mprotein:false, msleep:false };
 
 // Today draft (lives for the day, supports refresh)
 let draft = JSON.parse(localStorage.getItem('allin_draft_' + todayStr) || 'null') || {
@@ -1152,6 +1399,191 @@ function lockTodayUI(entry) {
     : `<span class="tag-green">None ✓</span>`;
 }
 
+// ── EDIT PAST DAY MODAL ──
+function openEditModal(prefillDate) {
+  // Set max date to yesterday (can't edit today via this modal)
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+  const yStr = yesterday.toISOString().slice(0,10);
+  document.getElementById('editDate').max = yStr;
+
+  // Default to yesterday or prefill
+  const target = prefillDate || yStr;
+  document.getElementById('editDate').value = target;
+
+  // Reset modal checkboxes
+  resetModalDraft();
+  onEditDateChange();
+
+  document.getElementById('editModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeEditModal(e) {
+  if (e && e.target !== document.getElementById('editModal')) return;
+  document.getElementById('editModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function resetModalDraft() {
+  modalDraft = { mnp:false, mmr:false, msteps:false, mnt:false, mworkout:false, mcals:false, mprotein:false, msleep:false };
+  Object.keys(modalDraft).forEach(k => setMQBox(k, false, false));
+}
+
+function onEditDateChange() {
+  const d = document.getElementById('editDate').value;
+  const badge = document.getElementById('editExistingBadge');
+  if (!d) { badge.style.display='none'; return; }
+
+  const existing = entries.find(e => e.date === d);
+  if (existing) {
+    badge.style.display = 'block';
+    // Prefill from existing entry
+    modalDraft.mnp      = existing.np;
+    modalDraft.mmr      = existing.mr;
+    modalDraft.msteps   = existing.steps;
+    modalDraft.mnt      = existing.nt;
+    modalDraft.mworkout = existing.workout || false;
+    modalDraft.mcals    = existing.cals || false;
+    modalDraft.mprotein = existing.protein || false;
+    modalDraft.msleep   = existing.sleep || false;
+  } else {
+    badge.style.display = 'none';
+    resetModalDraft();
+  }
+  // Sync UI
+  ['mnp','mmr','msteps','mnt'].forEach(k => setMQBox(k, modalDraft[k], false));
+  ['mworkout','mcals','mprotein','msleep'].forEach(k => setMQBox(k, modalDraft[k], true));
+}
+
+function toggleMQ(k) {
+  modalDraft[k] = !modalDraft[k];
+  setMQBox(k, modalDraft[k], false);
+}
+
+function toggleMB(k) {
+  modalDraft[k] = !modalDraft[k];
+  setMQBox(k, modalDraft[k], true);
+}
+
+function setMQBox(k, on, isBonus) {
+  const el = document.getElementById('mqb-' + k);
+  if (!el) return;
+  if (on) {
+    el.classList.add(isBonus ? 'on-yellow' : 'on');
+    el.textContent = '✓';
+  } else {
+    el.classList.remove('on', 'on-yellow');
+    el.textContent = '';
+  }
+}
+
+function savePastEntry() {
+  const d = document.getElementById('editDate').value;
+  if (!d) { showToast('⚠️ Pick a date first'); return; }
+  if (d === todayStr) { showToast('⚠️ Use the main log for today'); return; }
+
+  const s = (modalDraft.mnp?1:0)+(modalDraft.mmr?1:0)+(modalDraft.msteps?1:0)+(modalDraft.mnt?1:0);
+  const r = calcResult(s);
+  const p = calcPenalty(r);
+  const b = (modalDraft.mworkout?1:0)+(modalDraft.mcals?1:0)+(modalDraft.mprotein?1:0)+(modalDraft.msleep?1:0);
+
+  // Remove existing entry for that date if any
+  entries = entries.filter(e => e.date !== d);
+
+  const entry = {
+    id:      Date.now(),
+    date:    d,
+    dayNum:  0, // will recalculate below
+    np:      modalDraft.mnp,
+    mr:      modalDraft.mmr,
+    steps:   modalDraft.msteps,
+    nt:      modalDraft.mnt,
+    score:   s,
+    result:  r,
+    bonus:   b,
+    workout: modalDraft.mworkout,
+    cals:    modalDraft.mcals,
+    protein: modalDraft.mprotein,
+    sleep:   modalDraft.msleep,
+    streak:  0, // recalculated below
+    penalty: p
+  };
+
+  entries.push(entry);
+
+  // Sort entries by date ascending
+  entries.sort((a,b) => a.date < b.date ? -1 : 1);
+
+  // Recalculate dayNum and streak for all entries
+  recalcStreaks();
+
+  localStorage.setItem('allin_entries', JSON.stringify(entries));
+
+  closeEditModal();
+  updateBonusTracker();
+  renderLog();
+  updateRankCard();
+  showToast('✅ Entry saved & streak recalculated!');
+}
+
+function recalcStreaks() {
+  // Recalculate streak for every entry in chronological order
+  // Streak = consecutive LEVEL UP days ending at that entry
+  // FREEZE holds streak, GAME OVER resets to 0
+  let runningStreak = 0;
+  let prevDate = null;
+
+  entries.forEach((e, i) => {
+    e.dayNum = i + 1;
+
+    // Check if this day is consecutive to the previous
+    if (prevDate) {
+      const prev = new Date(prevDate + 'T12:00:00');
+      const curr = new Date(e.date + 'T12:00:00');
+      const diffDays = Math.round((curr - prev) / 86400000);
+      if (diffDays > 1) {
+        // Gap in days — streak broken (treat gap as game over)
+        runningStreak = 0;
+      }
+    }
+
+    if (e.result.includes('LEVEL UP')) {
+      runningStreak += 1;
+    } else if (e.result.includes('FREEZE')) {
+      // streak unchanged
+    } else {
+      runningStreak = 0;
+    }
+
+    e.streak = runningStreak;
+    prevDate = e.date;
+  });
+
+  // Update displayed streak to match the most recent logged entry
+  // (but don't overwrite if today hasn't been logged yet)
+  const lastEntry = entries[entries.length - 1];
+  if (lastEntry && lastEntry.date !== todayStr) {
+    // Most recent past entry — use as baseline
+    streak = lastEntry.streak;
+    document.getElementById('streakEl').textContent = streak;
+    if (streak > best) {
+      best = streak;
+      document.getElementById('bestEl').textContent = best;
+      saveBest();
+    }
+    saveStreak();
+  }
+
+  // Update best streak from all entries
+  const maxStreak = entries.reduce((m, e) => Math.max(m, e.streak), 0);
+  if (maxStreak > best) {
+    best = maxStreak;
+    document.getElementById('bestEl').textContent = best;
+    saveBest();
+  }
+}
+
 // ── RANK SYSTEM ──
 const RANKS = [
   { id: 'e-rank', label: '🟢 E-RANK',  days: 3,   emoji: '🟢', cssColor: '#22c55e', cssBg: 'rgba(34,197,94,0.12)',   reward: 'Nanoleaf PC Screen Mirror Lightstrip' },
@@ -1316,16 +1748,21 @@ function renderLog() {
       <td><span class="rt ${rc}">${shortR}</span></td>
       <td style="font-size:13px;font-weight:700;">🔥${e.streak}</td>
       <td style="font-size:13px;font-weight:700;">⭐${e.bonus}</td>
-      <td><button class="del-btn" onclick="deleteEntry(${e.id})">×</button></td>
+      <td style="white-space:nowrap">
+        <button class="edit-btn" onclick="openEditModal('${e.date}')">✏️</button>
+        <button class="del-btn" onclick="deleteEntry(${e.id})">×</button>
+      </td>
     </tr>`;
   }).join('');
 }
 
 function deleteEntry(id) {
   entries = entries.filter(e => e.id !== id);
+  recalcStreaks();
   localStorage.setItem('allin_entries', JSON.stringify(entries));
   updateBonusTracker();
   renderLog();
+  updateRankCard();
   showToast('Entry removed');
 }
 
